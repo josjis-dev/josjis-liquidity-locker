@@ -4,438 +4,219 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="JosJis Liquidity Locker is a time-based liquidity locking protocol for Uniswap V4 on Polygon.">
+
     <meta name="theme-color" content="#090d18">
 
     <title>JosJis Liquidity Locker</title>
 
-    <meta name="description" content="JosJis Liquidity Locker - A transparent liquidity locking protocol for Uniswap V4 on Polygon.">
-
-    <style>
-        :root {
-            --bg: #090d18;
-            --card: #111827;
-            --border: #263247;
-            --primary: #8b7cff;
-            --text: #f4f5ff;
-            --muted: #98a3b8;
-            --green: #42d99b;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            line-height: 1.6;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .container {
-            width: min(1100px, 90%);
-            margin: auto;
-        }
-
-        header {
-            padding: 22px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .logo {
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-
-        .logo span {
-            color: var(--primary);
-        }
-
-        .nav-link {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 90px 0 65px;
-        }
-
-        .tag {
-            display: inline-block;
-            padding: 7px 14px;
-            border: 1px solid #514a9b;
-            border-radius: 30px;
-            color: #b8adff;
-            background: #211d43;
-            font-size: 12px;
-            margin-bottom: 24px;
-        }
-
-        h1 {
-            font-size: clamp(34px, 7vw, 60px);
-            line-height: 1.12;
-            letter-spacing: -2px;
-            margin-bottom: 20px;
-        }
-
-        h1 span {
-            color: var(--primary);
-        }
-
-        .hero p {
-            color: var(--muted);
-            max-width: 620px;
-            margin: 0 auto 30px;
-            font-size: 15px;
-        }
-
-        .buttons {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 13px 23px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 700;
-            transition: 0.2s;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-secondary {
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .btn:hover {
-            opacity: 0.8;
-            transform: translateY(-2px);
-        }
-
-        .section {
-            padding: 35px 0 65px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 25px;
-            margin-bottom: 30px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            padding: 25px;
-            border-radius: 15px;
-        }
-
-        .card-icon {
-            font-size: 25px;
-            margin-bottom: 14px;
-        }
-
-        .card h3 {
-            font-size: 16px;
-            margin-bottom: 9px;
-        }
-
-        .card p {
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .status {
-            margin-top: 35px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            padding: 25px;
-        }
-
-        .status h2 {
-            font-size: 19px;
-            margin-bottom: 18px;
-        }
-
-        .status-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 13px;
-        }
-
-        .status-row:last-child {
-            border: none;
-        }
-
-        .status-row span:first-child {
-            color: var(--muted);
-        }
-
-        .development {
-            color: #ffc66d;
-        }
-
-        .info {
-            margin-top: 25px;
-            text-align: center;
-            padding: 30px 20px;
-            border: 1px solid var(--border);
-            border-radius: 15px;
-        }
-
-        .info h2 {
-            font-size: 21px;
-            margin-bottom: 10px;
-        }
-
-        .info p {
-            color: var(--muted);
-            font-size: 13px;
-            max-width: 600px;
-            margin: auto;
-        }
-
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 25px 0;
-            margin-top: 35px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 22px;
-            margin-bottom: 14px;
-        }
-
-        .footer-links a:hover {
-            color: var(--primary);
-        }
-
-        @media (max-width: 700px) {
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                padding: 65px 0 45px;
-            }
-
-            .status-row {
-                font-size: 12px;
-            }
-
-            .logo {
-                font-size: 17px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
 
-<header>
-    <div class="container">
-        <nav>
-            <a href="#" class="logo">
-                JosJis<span>.</span>
-                <small style="font-size:11px;color:#98a3b8;font-weight:400;">
-                    Liquidity Locker
-                </small>
-            </a>
-
-            <a href="https://github.com/josjis-dev/josjis-liquidity-locker"
-               class="nav-link"
-               target="_blank"
-               rel="noopener">
-                GitHub ↗
-            </a>
-        </nav>
-    </div>
-</header>
-
-<main>
-
-    <section class="hero">
+    <!-- Header -->
+    <header>
         <div class="container">
-
-            <div class="tag">
-                POLYGON NETWORK · UNISWAP V4
-            </div>
-
-            <h1>
-                Lock Liquidity.<br>
-                <span>Build Trust.</span>
-            </h1>
-
-            <p>
-                A decentralized liquidity locking protocol
-                designed for the JosJis ecosystem.
-                Built for transparency, simplicity, and community trust.
-            </p>
-
-            <div class="buttons">
-                <a href="https://github.com/josjis-dev/josjis-liquidity-locker"
-                   class="btn btn-primary"
-                   target="_blank"
-                   rel="noopener">
-                    Explore GitHub
+            <nav>
+                <a href="index.html" class="logo">
+                    JosJis <span>Locker</span>
                 </a>
 
-                <a href="https://josjis-dev.github.io/josjis/"
-                   class="btn btn-secondary">
-                    JosJis Website
+                <a
+                    href="https://github.com/josjis-dev/josjis-liquidity-locker"
+                    class="nav-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub
                 </a>
-            </div>
-
+            </nav>
         </div>
-    </section>
+    </header>
 
-    <section class="section">
-        <div class="container">
 
-            <h2 class="section-title">Protocol Features</h2>
+    <!-- Hero Section -->
+    <main>
 
-            <div class="grid">
+        <section class="hero">
+            <div class="container">
 
-                <div class="card">
-                    <div class="card-icon">🔒</div>
-                    <h3>Liquidity Locking</h3>
-                    <p>
-                        Secure storage of supported Uniswap V4
-                        liquidity position NFTs.
-                    </p>
+                <div class="tag">
+                    POLYGON · UNISWAP V4
                 </div>
 
-                <div class="card">
-                    <div class="card-icon">⏱️</div>
-                    <h3>Time-Based Lock</h3>
-                    <p>
-                        Designed for a fixed seven-day
-                        liquidity locking period.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">🔍</div>
-                    <h3>On-Chain Transparency</h3>
-                    <p>
-                        Lock records and transactions
-                        designed to be publicly verifiable.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="status">
-
-                <h2>Protocol Information</h2>
-
-                <div class="status-row">
-                    <span>Network</span>
-                    <strong>Polygon</strong>
-                </div>
-
-                <div class="status-row">
-                    <span>DEX</span>
-                    <strong>Uniswap V4</strong>
-                </div>
-
-                <div class="status-row">
-                    <span>Lock Duration</span>
-                    <strong>7 Days</strong>
-                </div>
-
-                <div class="status-row">
-                    <span>Smart Contract</span>
-                    <strong>Non-Upgradeable Design</strong>
-                </div>
-
-                <div class="status-row">
-                    <span>Development Status</span>
-                    <strong class="development">In Development</strong>
-                </div>
-
-            </div>
-
-            <div class="info">
-                <h2>Built for Community Trust</h2>
+                <h1>
+                    Secure Your <span>Liquidity.</span>
+                </h1>
 
                 <p>
-                    JosJis Liquidity Locker aims to provide
-                    a transparent way to lock liquidity positions.
-                    Security and independent testing remain
-                    essential before mainnet deployment.
+                    A decentralized liquidity locking protocol designed
+                    to provide transparent, time-based locking for
+                    Uniswap V4 liquidity positions.
                 </p>
+
+                <div class="buttons">
+
+                    <a href="#protocol" class="btn btn-primary">
+                        Explore Protocol
+                    </a>
+
+                    <a
+                        href="https://github.com/josjis-dev/josjis-liquidity-locker"
+                        class="btn btn-secondary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View Source Code
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Features -->
+        <section class="section">
+            <div class="container">
+
+                <h2 class="section-title">
+                    Protocol Features
+                </h2>
+
+                <div class="grid">
+
+                    <article class="card">
+                        <div class="card-icon">🔒</div>
+
+                        <h3>Time-Based Lock</h3>
+
+                        <p>
+                            Liquidity positions are designed to remain
+                            locked for a predefined period of seven days.
+                        </p>
+                    </article>
+
+
+                    <article class="card">
+                        <div class="card-icon">⛓️</div>
+
+                        <h3>Polygon Network</h3>
+
+                        <p>
+                            Built for the Polygon blockchain and
+                            Uniswap V4 liquidity positions.
+                        </p>
+                    </article>
+
+
+                    <article class="card">
+                        <div class="card-icon">🛡️</div>
+
+                        <h3>Non-Custodial Design</h3>
+
+                        <p>
+                            The planned smart contract will hold the
+                            position NFT until its unlock time.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Protocol Information -->
+        <section class="section" id="protocol">
+            <div class="container">
+
+                <div class="status">
+
+                    <h2>Protocol Information</h2>
+
+                    <div class="status-row">
+                        <span>Network</span>
+                        <strong>Polygon</strong>
+                    </div>
+
+                    <div class="status-row">
+                        <span>DEX</span>
+                        <strong>Uniswap V4</strong>
+                    </div>
+
+                    <div class="status-row">
+                        <span>Lock Duration</span>
+                        <strong>7 Days</strong>
+                    </div>
+
+                    <div class="status-row">
+                        <span>Upgradeability</span>
+                        <strong>No Proxy Planned</strong>
+                    </div>
+
+                    <div class="status-row">
+                        <span>Protocol Status</span>
+                        <strong class="development">
+                            In Development
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="info">
+
+                    <h2>Built for Transparency</h2>
+
+                    <p>
+                        JosJis Liquidity Locker is an independent
+                        community project. The smart contract is
+                        still under development and has not yet
+                        been audited or deployed.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+
+            <div class="footer-links">
+
+                <a
+                    href="https://josjis-dev.github.io/josjis/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    JosJis Website
+                </a>
+
+                <a
+                    href="https://github.com/josjis-dev/josjis-liquidity-locker"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub Repository
+                </a>
+
             </div>
 
+            <p>
+                © 2026 JosJis Liquidity Locker.
+                Independent community project.
+            </p>
+
         </div>
-    </section>
-
-</main>
-
-<footer>
-    <div class="container">
-
-        <div class="footer-links">
-            <a href="https://github.com/josjis-dev/josjis-liquidity-locker"
-               target="_blank" rel="noopener">GitHub</a>
-
-            <a href="https://josjis-dev.github.io/josjis/"
-               target="_blank" rel="noopener">JosJis</a>
-
-            <a href="https://polygonscan.com/"
-               target="_blank" rel="noopener">PolygonScan</a>
-        </div>
-
-        <p>
-            © 2026 JosJis Liquidity Locker.
-            Part of the JosJis ecosystem.
-        </p>
-
-        <p style="margin-top:5px;">
-            One token. One community. Many possibilities.
-        </p>
-
-    </div>
-</footer>
+    </footer>
 
 </body>
 </html>
