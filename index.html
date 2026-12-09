@@ -1,16 +1,21 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="JosJis Liquidity Locker is a time-based liquidity locking protocol for Uniswap V4 on Polygon.">
+    <meta
+        name="description"
+        content="JosJis Liquidity Locker is a time-based liquidity locking protocol for Uniswap V4 on Polygon."
+    >
 
     <meta name="theme-color" content="#090d18">
 
     <title>JosJis Liquidity Locker</title>
 
+    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
@@ -20,6 +25,7 @@
     <header>
         <div class="container">
             <nav>
+
                 <a href="index.html" class="logo">
                     JosJis <span>Locker</span>
                 </a>
@@ -32,14 +38,16 @@
                 >
                     GitHub
                 </a>
+
             </nav>
         </div>
     </header>
 
 
-    <!-- Hero Section -->
+    <!-- Main Content -->
     <main>
 
+        <!-- Hero Section -->
         <section class="hero">
             <div class="container">
 
@@ -78,7 +86,7 @@
         </section>
 
 
-        <!-- Features -->
+        <!-- Protocol Features -->
         <section class="section">
             <div class="container">
 
@@ -89,6 +97,7 @@
                 <div class="grid">
 
                     <article class="card">
+
                         <div class="card-icon">🔒</div>
 
                         <h3>Time-Based Lock</h3>
@@ -97,10 +106,12 @@
                             Liquidity positions are designed to remain
                             locked for a predefined period of seven days.
                         </p>
+
                     </article>
 
 
                     <article class="card">
+
                         <div class="card-icon">⛓️</div>
 
                         <h3>Polygon Network</h3>
@@ -109,10 +120,12 @@
                             Built for the Polygon blockchain and
                             Uniswap V4 liquidity positions.
                         </p>
+
                     </article>
 
 
                     <article class="card">
+
                         <div class="card-icon">🛡️</div>
 
                         <h3>Non-Custodial Design</h3>
@@ -121,6 +134,7 @@
                             The planned smart contract will hold the
                             position NFT until its unlock time.
                         </p>
+
                     </article>
 
                 </div>
@@ -139,17 +153,17 @@
 
                     <div class="status-row">
                         <span>Network</span>
-                        <strong>Polygon</strong>
+                        <strong id="network-name">Polygon</strong>
                     </div>
 
                     <div class="status-row">
                         <span>DEX</span>
-                        <strong>Uniswap V4</strong>
+                        <strong id="protocol-name">Uniswap V4</strong>
                     </div>
 
                     <div class="status-row">
                         <span>Lock Duration</span>
-                        <strong>7 Days</strong>
+                        <strong id="lock-duration">7 Days</strong>
                     </div>
 
                     <div class="status-row">
@@ -159,7 +173,10 @@
 
                     <div class="status-row">
                         <span>Protocol Status</span>
-                        <strong class="development">
+                        <strong
+                            id="protocol-status"
+                            class="development"
+                        >
                             In Development
                         </strong>
                     </div>
@@ -167,6 +184,7 @@
                 </div>
 
 
+                <!-- Project Information -->
                 <div class="info">
 
                     <h2>Built for Transparency</h2>
@@ -211,12 +229,17 @@
             </div>
 
             <p>
-                © 2026 JosJis Liquidity Locker.
+                © <span id="footer-year">2026</span>
+                JosJis Liquidity Locker.
                 Independent community project.
             </p>
 
         </div>
     </footer>
+
+
+    <!-- Main Application Script -->
+    <script src="assets/js/app.js"></script>
 
 </body>
 </html>
