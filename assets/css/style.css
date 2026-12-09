@@ -1,0 +1,363 @@
+
+/* ========================================
+   JosJis Liquidity Locker
+   Main stylesheet
+   ======================================== */
+
+/* 1. Design Tokens */
+
+:root {
+    --bg: #090d18;
+    --card: #111827;
+    --border: #263247;
+
+    --primary: #8b7cff;
+    --primary-hover: #7665ed;
+
+    --text: #f4f5ff;
+    --muted: #98a3b8;
+
+    --green: #42d99b;
+    --warning: #ffc66d;
+
+    --container-width: 1100px;
+}
+
+
+/* 2. Global Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+
+/* 3. Layout */
+
+.container {
+    width: min(var(--container-width), 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 35px 0 65px;
+}
+
+
+/* 4. Header */
+
+header {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-link {
+    color: var(--muted);
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+
+/* 5. Hero Section */
+
+.hero {
+    text-align: center;
+    padding: 90px 0 65px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid #514a9b;
+    border-radius: 30px;
+    color: #b8adff;
+    background: #211d43;
+    font-size: 12px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 7vw, 60px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 30px;
+    font-size: 15px;
+}
+
+
+/* 6. Buttons */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* 7. Section Titles */
+
+.section-title {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+
+/* 8. Feature Cards */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 15px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.card-icon {
+    font-size: 25px;
+    margin-bottom: 14px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* 9. Protocol Information */
+
+.status {
+    margin-top: 35px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.status h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.status-row:last-child {
+    border: none;
+}
+
+.status-row span:first-child {
+    color: var(--muted);
+}
+
+.development {
+    color: var(--warning);
+}
+
+
+/* 10. Information Section */
+
+.info {
+    margin-top: 25px;
+    text-align: center;
+    padding: 30px 20px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.info h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.info p {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 600px;
+    margin: auto;
+}
+
+
+/* 11. Footer */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    margin-top: 35px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 14px;
+}
+
+.footer-links a {
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+
+/* 12. Responsive Design */
+
+@media (max-width: 700px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 65px 0 45px;
+    }
+
+    .status-row {
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+}
+
+
+/* 13. Small Screen Adjustments */
+
+@media (max-width: 380px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .status {
+        padding: 18px;
+    }
+}
